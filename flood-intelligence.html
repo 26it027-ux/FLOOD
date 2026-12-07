@@ -40,6 +40,23 @@
     .route-map-note,.route-map-error{position:absolute;z-index:1000;left:9px;padding:7px 9px;border:1px solid #e3eae4;border-radius:6px;background:#ffffffed;color:#64736a;font-size:8px;line-height:1.4;box-shadow:0 2px 5px #1a33230b}
     .route-map-note{top:9px;pointer-events:none}
     .route-map-error{bottom:9px;max-width:290px;border-color:#e8d8b8;background:#fff9ed;color:#86682f}
+    .quick-guide{margin:0 0 15px;border:1px solid #dfe9e1;border-radius:10px;background:#fff;box-shadow:0 2px 6px #19372905}
+    .quick-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;cursor:pointer;list-style:none}
+    .quick-guide summary::-webkit-details-marker{display:none}
+    .quick-guide summary:focus-visible{outline:3px solid #8cc9a5;outline-offset:2px}
+    .quick-guide summary:after{content:"Hide guide";color:#317450;font-size:9px;font-weight:700}
+    .quick-guide:not([open]) summary:after{content:"Show guide"}
+    .guide-heading strong,.guide-heading small{display:block}.guide-heading strong{font:700 11px Manrope,sans-serif}.guide-heading small{margin-top:3px;color:#85928a;font-size:8px}
+    .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 14px 12px}
+    .guide-step{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid #edf1ee;border-radius:8px;background:#f8faf8}
+    .guide-number{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e6f3e9;color:#28734e;font-size:9px;font-weight:700;flex:none}
+    .guide-step strong{display:block;font-size:9px}.guide-step p{margin:4px 0 0;color:#77857c;font-size:8px;line-height:1.5}
+    .guide-note{padding:9px 14px;border-top:1px solid #edf1ee;color:#7a725f;font-size:8px;line-height:1.5}.guide-note b{color:#766743}
+    .route-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:#738178;font-size:8px}
+    .route-legend span{display:inline-flex;align-items:center;gap:5px}
+    .route-key-line{display:inline-block;width:19px;height:0}
+    .route-key-line.standard{border-top:2px dashed #66757c}.route-key-line.safe{border-top:3px solid #416fd0}
+    @media(max-width:560px){.guide-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -69,14 +86,23 @@
   </header>
   <main class="main">
     <div class="page-head">
-      <div><div class="eyebrow">DISASTER MANAGEMENT · SIH26085</div><h1 id="page-title">Street-level flood nowcast</h1><p id="page-description">A ward-scale view of rainfall, terrain, roads and modeled drainage capacity.</p></div>
+      <div><div class="eyebrow">DISASTER MANAGEMENT · SIH26085</div><h1 id="page-title">Street-level flood nowcast</h1><p id="page-description">See sample flood-risk estimates, change the forecast time, and open a location to read its explanation.</p></div>
       <div class="head-right"><span class="sample-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg> SAMPLE DATA · NOT LIVE</span></div>
     </div>
+    <details class="quick-guide">
+      <summary><span class="guide-heading"><strong>New here? Start with this quick guide</strong><small>Three steps to explore the prototype</small></span></summary>
+      <div class="guide-grid">
+        <div class="guide-step"><span class="guide-number">1</span><div><strong>Choose an area</strong><p>Pick a ward from the menu at the top-right. All ward profiles use illustrative data.</p></div></div>
+        <div class="guide-step"><span class="guide-number">2</span><div><strong>Explore flood estimates</strong><p>Move the forecast slider, then select a colored street or map marker to see why its risk was estimated.</p></div></div>
+        <div class="guide-step"><span class="guide-number">3</span><div><strong>Compare and preview</strong><p>Use Safer routes to compare paths; Alert hub and Event replay are simulations, not live services.</p></div></div>
+      </div>
+      <div class="guide-note"><b>How to interpret this:</b> Risk colors are estimates, not live warnings. Confidence reflects sample data coverage, not certainty. Do not use this prototype for navigation or emergency decisions.</div>
+    </details>
     <section class="pipeline" aria-label="Software processing pipeline">
-      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/></svg></span><span><strong>01 · Sense</strong><small>Open data & API layers</small></span></div>
-      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>02 · Validate</strong><small>Freshness & fallback checks</small></span></div>
-      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-5 3 2 5-7"/></svg></span><span><strong>03 · Predict</strong><small>Runoff rules + risk model</small></span></div>
-      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg></span><span><strong>04 · Map & act</strong><small>Explainable local decisions</small></span></div>
+      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/></svg></span><span><strong>01 · Collect</strong><small>Rainfall, roads & terrain</small></span></div>
+      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>02 · Check</strong><small>Flag missing or stale inputs</small></span></div>
+      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-5 3 2 5-7"/></svg></span><span><strong>03 · Estimate</strong><small>Calculate sample flood risk</small></span></div>
+      <div class="pipe-step"><span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg></span><span><strong>04 · Explore</strong><small>Maps, forecasts & route demos</small></span></div>
     </section>
     <section id="map-module" class="module active">
       <div class="metric-grid">
@@ -156,7 +182,7 @@
             <div class="forecast-top"><span class="forecast-title">Forecast window</span><span class="forecast-value" id="forecast-value">Now · 14:00</span></div>
             <input id="forecast-slider" class="range" type="range" min="0" max="3" step="1" value="0" aria-label="Flood forecast window from now to three hours">
             <div class="ticks" id="forecast-ticks"><span class="tick active">Now</span><span class="tick">+1 hr</span><span class="tick">+2 hr</span><span class="tick">+3 hr</span></div>
-            <div class="fallback"><div class="fallback-text"><strong>Simulate delayed / missing API feeds</strong><span>Mark radar and drain graph stale; recompute from verified DEM, roads and baseline rainfall.</span></div><label class="switch" aria-label="Simulate stale software data feeds"><input type="checkbox" id="fallback-toggle"><span class="switch-track"></span></label></div>
+            <div class="fallback"><div class="fallback-text"><strong>Simulate missing data</strong><span>See how the estimate changes when rainfall or drainage inputs are marked stale.</span></div><label class="switch" aria-label="Simulate missing sample data"><input type="checkbox" id="fallback-toggle"><span class="switch-track"></span></label></div>
           </article>
         </div>
         <aside class="side-column">
@@ -197,10 +223,10 @@
               <button class="primary-button" id="calculate-route" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg> Compare routes</button>
             </div>
             <div id="route-standard-result" class="route-result"><h3>Shortest route · —</h3><p>Choose an origin and destination, then compare routes.</p></div>
-            <div id="route-safe-result" class="route-result" style="margin-top:8px;border-color:#dfe9f8;background:#f7f9fd"><h3>Flood-aware alternative · —</h3><p>The route engine applies risk-based weights to the software road graph.</p></div>
+            <div id="route-safe-result" class="route-result" style="margin-top:8px;border-color:#dfe9f8;background:#f7f9fd"><h3>Flood-aware alternative · —</h3><p>May be longer to avoid streets with higher sample risk.</p></div>
             <div id="route-warning" class="route-warning">Route lines follow OpenStreetMap streets using a public routing service; flood-risk inputs and waypoint locations are illustrative.</div>
           </div>
-          <div><div class="card-title" style="margin:2px 0 9px">Route comparison · OpenStreetMap</div><div class="route-map-small"><div id="route-map" role="region" aria-label="OpenStreetMap basemap with street-following route overlays"></div><div id="route-map-note" class="route-map-note">Compare routes to draw paths along streets.</div><div id="route-map-error" class="route-map-error" hidden></div></div></div>
+          <div><div class="card-title" style="margin:2px 0 9px">Route comparison · OpenStreetMap</div><div class="route-map-small"><div id="route-map" role="region" aria-label="OpenStreetMap basemap with street-following route overlays"></div><div id="route-map-note" class="route-map-note">Compare routes to draw paths along streets.</div><div id="route-map-error" class="route-map-error" hidden></div></div><div class="route-legend" role="group" aria-label="Route line legend"><span><i class="route-key-line standard"></i>Shortest road route</span><span><i class="route-key-line safe"></i>Flood-aware alternative</span></div></div>
         </div>
       </article>
     </section>
@@ -303,7 +329,7 @@
   function renderAlert(){const affected=segmentKeys.filter(k=>riskAt(k)>0).map(k=>segments[k].name);const highKeys=segmentKeys.filter(k=>riskAt(k)===2),high=highKeys.map(k=>segments[k].name),confidence=modelConfidence(),ward=activeProfile.name.toUpperCase();let body;if(channel==="sms")body=`<div class="message-card"><div class="message-brand">${ward} FLOOD UPDATE · SAMPLE</div><h3>${high.length?"Flood risk forecast":"Rainfall update"} · ${forecastLabels[forecast]}</h3><p>${high.length?`Higher risk near ${high.slice(0,2).join(" and ")}.`:"Rainfall is forecast across the ward."} Avoid waterlogged streets and follow municipal advisories. ${fallback?"Feed fallback active; confidence reduced.":""} Confidence ${confidence}%.</p><span class="message-action">${high.length?"Open safer route comparison for affected streets":"Check the ward map"}.</span></div>`;else if(channel==="push")body=`<div class="message-card"><div class="message-brand">APP PUSH · SAMPLE PREVIEW</div><h3>${ward} · local flood risk ${high.length?"building":"monitoring"}</h3><p>${high.length?`Potentially affected: ${high.slice(0,3).join(", ")}.`:`Moderate rainfall expected in ${activeProfile.name}.`} Window: ${forecastLabels[forecast]}. Model confidence: ${confidence}% (${fallback?"fallback":"sample"}).</p><span class="message-action">Open ward map · view safer routes</span></div>`;else body=`<div class="message-card"><div class="message-brand">MUNICIPAL OPERATIONS BULLETIN · SAMPLE</div><h3>${activeProfile.name} ward situation · ${forecastLabels[forecast]}</h3><p><b>${high.length} high-risk segment${high.length===1?"":"s"}</b> · ${affected.length} locations to monitor.<br>Focus: ${affected.slice(0,3).join("; ")||"No elevated segments in sample view"}.<br>Data confidence: ${confidence}% · ${fallback?"Fallback sources active":"sample feeds aligned"}.<br>Suggested action: verify local conditions and coordinate advisory communications.</p></div>`;byId("alert-preview").innerHTML=body;byId("preview-title").textContent=(channel==="sms"?"SMS gateway":channel==="push"?"App push":"Municipal dashboard")+" · preview";}
   function updateReplay(){replayStep=Number(byId("replay-slider").value);const hour=14+replayStep;byId("replay-time").textContent=`${String(hour).padStart(2,"0")}:00 IST · Event hour ${replayStep}`;byId("replay-rain").textContent=replayRain[replayStep]+" mm/hr";byId("lead-time").textContent=(1.1+((6-replayStep)*.12)).toFixed(1)+" hr";byId("precision").textContent=Math.max(61,82-replayStep*2)+"%";byId("recall").textContent=Math.min(88,65+replayStep*3)+"%";byId("false-alarms").textContent=Math.max(1,4-Math.floor(replayStep/2));byId("missed").textContent=Math.max(0,3-Math.floor(replayStep/2));renderMap("replay-map",true);}
   function toast(message){const el=byId("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
-  function switchModule(name){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.module===name));document.querySelectorAll(".module").forEach(m=>m.classList.toggle("active",m.id===name+"-module"));const copy={map:["Street-level flood nowcast","A ward-scale view of rainfall, terrain, roads and modeled drainage capacity."],routes:["Safer route planning","Compare a conventional route with a flood-aware road-network alternative."],alerts:["Multi-channel alert previews","Review simulated software alerts with forecast timing and data-confidence context."],replay:["Historical event replay","Replay sample rainfall and inspect illustrative prediction-versus-hotspot metrics."]}[name];byId("page-title").textContent=copy[0];byId("page-description").textContent=copy[1];}
+  function switchModule(name){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.module===name));document.querySelectorAll(".module").forEach(m=>m.classList.toggle("active",m.id===name+"-module"));const copy={map:["Street-level flood nowcast","See sample flood-risk estimates, change the forecast time, and open a location to read its explanation."],routes:["Safer route planning","Choose start and end points to compare the shortest street route with an alternative that avoids higher sample-risk streets."],alerts:["Alert previews","Preview sample messages; none are sent."],replay:["Rainfall replay","Step through simulated rainfall and predicted hotspots."]}[name];byId("page-title").textContent=copy[0];byId("page-description").textContent=copy[1];}
   document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{switchModule(b.dataset.module);if(b.dataset.module==="routes"&&routeMap)setTimeout(()=>routeMap.invalidateSize(),120);}));
   byId("forecast-slider").addEventListener("input",()=>clearStreetRoutes("Forecast changed. Compare routes again to request updated street paths."));
   byId("forecast-slider").addEventListener("input",updateForecast);
@@ -312,7 +338,7 @@
   byId("location-select").addEventListener("change",()=>{if(routeMap){routeMap.setView(activeProfile.center,14);renderRouteMap();}});
   ["origin","destination"].forEach(id=>byId(id).addEventListener("change",()=>clearStreetRoutes("Waypoints changed. Compare routes again to request street paths.")));
   document.querySelectorAll("[data-map-mode]").forEach(button=>button.addEventListener("click",()=>setMapMode(button.dataset.mapMode)));
-  byId("fallback-toggle").addEventListener("change",e=>{fallback=e.target.checked;clearStreetRoutes("Risk model changed. Compare routes again to request updated street paths.");updateSources();selectSegment(selectedSegment);renderMap("route-map");renderMap("replay-map",true);renderAlert();toast(fallback?"Fallback active: radar and drain graph marked stale.":"Sample feeds restored.");});
+  byId("fallback-toggle").addEventListener("change",e=>{fallback=e.target.checked;clearStreetRoutes("Risk model changed. Compare routes again to request updated street paths.");updateSources();selectSegment(selectedSegment);renderMap("route-map");renderMap("replay-map",true);renderAlert();toast(fallback?"Missing-data simulation active; confidence reduced.":"Sample data restored.");});
   byId("zoom-in").addEventListener("click",()=>{if(currentMapMode==="live"&&liveMap)liveMap.zoomIn();else{zoom=Math.min(1.35,zoom+.1);renderMap();}});byId("zoom-out").addEventListener("click",()=>{if(currentMapMode==="live"&&liveMap)liveMap.zoomOut();else{zoom=Math.max(.85,zoom-.1);renderMap();}});
   document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("active",x===b));if(window.currentRoutes)compareRoutes();}));
   byId("calculate-route").addEventListener("click",compareRoutes);
