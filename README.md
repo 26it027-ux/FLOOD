@@ -12,13 +12,27 @@ The project provides a street-level flood-risk interface with:
 
 ## Run locally
 
-From this repository folder:
+Run the Streamlit app from this repository folder:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+Or preview the standalone HTML without Streamlit:
 
 ```powershell
 python -m http.server 8000
 ```
 
 Then open http://127.0.0.1:8000/flood-intelligence.html.
+
+## Deploy with Streamlit Community Cloud
+
+Push this repository to GitHub, then create an app in Streamlit Community Cloud
+using `streamlit_app.py` as the entry point. Streamlit installs the dependency
+from `requirements.txt`; keep `flood-intelligence.html` in the same repository
+root so the app can load it.
 
 ## Data notice
 
