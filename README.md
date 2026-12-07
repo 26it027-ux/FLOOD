@@ -36,4 +36,4 @@ root so the app can load it.
 
 ## Data notice
 
-All values, rainfall, freshness times, geometry, and validation figures are illustrative sample data. The OpenStreetMap basemap shows real streets, but flood markers and route-network positions are illustrative and routes are not snapped to roads. This prototype is not connected to municipal or emergency warning systems and is not suitable for real-world navigation or emergency decisions.
+All values, rainfall, freshness times, geometry, and validation figures are illustrative sample data. The OpenStreetMap basemap and returned street geometry use real OpenStreetMap road data. Route waypoints are generated from an illustrative software graph and snapped to nearby roads by the public `routing.openstreetmap.de` service; they do not represent verified addresses, closures, or flood conditions. The routing service is third-party infrastructure and may be unavailable or rate-limited; if it fails, the app shows an error instead of drawing a straight-line substitute. This prototype is not connected to municipal or emergency warning systems and is not suitable for real-world navigation or emergency decisions.
