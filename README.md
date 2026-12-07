@@ -36,4 +36,4 @@ root so the app can load it.
 
 ## Data notice
 
-All values, rainfall, freshness times, geometry, and validation figures are illustrative sample data. This prototype is not connected to municipal or emergency warning systems and is not suitable for real-world navigation or emergency decisions.
+All values, rainfall, freshness times, geometry, and validation figures are illustrative sample data. The OpenStreetMap basemap shows real streets, but flood markers and route-network positions are illustrative and routes are not snapped to roads. This prototype is not connected to municipal or emergency warning systems and is not suitable for real-world navigation or emergency decisions.
